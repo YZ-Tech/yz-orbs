@@ -7,7 +7,6 @@
   "scripts": {
     "dev": "vite",
     "build:lib": "vite build --mode lib",
-    "build:pages": "vite build --mode pages",
     "install-to-frontend": "node scripts/install-to-frontend.mjs",
     "ship": "npm run build:lib && npm run install-to-frontend",
     "preview": "vite preview --port 5188"

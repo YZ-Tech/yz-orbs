@@ -9,8 +9,10 @@ import { fileURLToPath, URL } from 'node:url'
 //     the head / music / people / wakeword-trainer satellite UIs. The orbs are
 //     pure canvas 2D — no three.js dependency.
 //
-// Mode 'pages' (default): standalone SPA. Built into ../yz_orbs/static/ so a
-// `pip install yz-orbs` user gets a working (idle) UI at http://127.0.0.1:9008/.
+// Mode 'pages' (default): standalone SPA for `npm run dev` — isolated visual
+// dev only (no host = idle orbs). This is a UI-only satellite: no Python
+// package / wheel, so there's no `build:pages` and the output dir below is a
+// throwaway (dev uses the vite server, not a build).
 const libConfig: UserConfig = {
   plugins: [react()],
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
@@ -50,9 +52,9 @@ const pagesConfig: UserConfig = {
     host: '127.0.0.1',
   },
   build: {
-    // Pages-mode output lands INSIDE the Python package so a `pip install`
-    // user gets a working UI out of the box. Rebuild with `npm run build:pages`.
-    outDir: fileURLToPath(new URL('../yz_orbs/static', import.meta.url)),
+    // Unused for a UI-only satellite (no `build:pages` script) — kept only so
+    // `--mode pages` has a valid config for the dev server.
+    outDir: 'dist-pages',
     emptyOutDir: true,
   },
 }

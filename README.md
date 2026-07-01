@@ -16,22 +16,18 @@ canvas 2D — no WebGL / three.js dependency.
 
 ## UI-only satellite
 
-There is no device or model runtime here and **no `service` block** in the
-manifest: JarvYZ neither spawns nor proxies anything. The satellite ships two
-things —
-
-- the **dynamic-module IIFE** (`yz-orbs.iife.js`) that JarvYZ's
-  `SatelliteDashboardLoader` mounts for variants 4/5/6, and
-- a tiny **standalone SPA** (`python -m yz_orbs` → `127.0.0.1:9008`, override
-  `YZ_ORBS_PORT`) that renders the orbs idle for isolated visual dev (no host =
-  no audio data).
+There is no backend here — **no Python package, no wheel, no process, no
+`service` block**. The only deliverable is the **dynamic-module IIFE**
+(`yz-orbs.iife.js`) + its `manifest.json`, which JarvYZ's
+`SatelliteDashboardLoader` mounts for variants 4/5/6 (reading the host's WS bus
+for audio data). The release workflow builds and attaches exactly those two.
 
 ## Develop
 
 ```
 cd ui
 npm install
-npm run dev          # standalone SPA with a variant switcher
+npm run dev          # standalone SPA with a variant switcher (idle orbs — no host)
 npm run ship         # build the IIFE + install it into JarvYZ's modules dir
 ```
 
