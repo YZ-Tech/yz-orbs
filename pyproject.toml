@@ -1,0 +1,27 @@
+[project]
+name = "yz-orbs"            # dist name; import package is "yz_orbs"
+version = "0.0.1"
+description = "Reactive orb visualizers for JarvYZ (Energy / Malevolent / Holocore) — audio- and TTS-amplitude-driven dashboard variants 4/5/6. UI-only satellite: a dynamic-module IIFE + a tiny standalone SPA server. No runtime device/model dependencies."
+requires-python = ">=3.10,<3.13"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+]
+
+# Invoked as `python -m yz_orbs` (serves the standalone SPA) only — no CLI shim.
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "httpx>=0.25", "ruff>=0.4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["yz_orbs*"]
+
+# The built standalone SPA ships inside the wheel as package-data so a
+# `pip install yz-orbs` user gets a working (idle) UI at http://127.0.0.1:9008/.
+[tool.setuptools.package-data]
+yz_orbs = ["static/**/*"]

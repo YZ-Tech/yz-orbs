@@ -1,0 +1,39 @@
+{
+  "id": "orbs",
+  "name": "Orbs",
+  "version": "0.0.1",
+  "enabled": true,
+  "nav": null,
+  "dashboards": [
+    {
+      "id": "energy-orb",
+      "label": "Energy Orb",
+      "component": "EnergyOrb",
+      "variant": 4,
+      "apiBase": ""
+    },
+    {
+      "id": "malevolent-orb",
+      "label": "Malevolent Orb",
+      "component": "MalevolentOrb",
+      "variant": 5,
+      "apiBase": ""
+    },
+    {
+      "id": "holocore",
+      "label": "Holocore",
+      "component": "Holocore",
+      "variant": 6,
+      "apiBase": ""
+    }
+  ],
+  "exports": [
+    { "id": "EnergyOrb", "type": "component" },
+    { "id": "MalevolentOrb", "type": "component" },
+    { "id": "Holocore", "type": "component" }
+  ],
+  "requires": {
+    "network": "none",
+    "sensors": []
+  }
+}

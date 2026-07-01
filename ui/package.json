@@ -1,0 +1,31 @@
+{
+  "name": "yz-orbs-ui",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Reactive orb visualizers (Energy / Malevolent / Holocore) — shipped as a react-dynamic-module IIFE for JarvYZ (dashboard variants 4/5/6), also buildable as a standalone SPA.",
+  "scripts": {
+    "dev": "vite",
+    "build:lib": "vite build --mode lib",
+    "build:pages": "vite build --mode pages",
+    "install-to-frontend": "node scripts/install-to-frontend.mjs",
+    "ship": "npm run build:lib && npm run install-to-frontend",
+    "preview": "vite preview --port 5188"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.0.1",
+    "@mui/material": "^9.0.1",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.10"
+  }
+}

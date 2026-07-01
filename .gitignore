@@ -1,0 +1,11 @@
+__pycache__
+node_modules
+dist
+dist-lib
+dist-wheel
+build
+*.log
+*.egg-info/
+.venv/
+# Built SPA lands in the package at ship time (source of truth is ui/).
+yz_orbs/static/
